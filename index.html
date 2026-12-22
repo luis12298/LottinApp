@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soany & Tito · Reservación de boda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #3b2f2f;
+            --muted: #7a6a68;
+            --rose: #b76e79;
+            --rose-d: #9a5560;
+            --sage: #8a9a82;
+            --cream: #fbf6f0;
+            --paper: #fffdfa;
+            --line: #e8dccf;
+            --gold: #c2a46b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Jost', sans-serif;
+            color: var(--ink);
+            background: var(--cream);
+            line-height: 1.6
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            margin: 0
+        }
+
+        .demo {
+            background: var(--ink);
+            color: #f3e6d3;
+            text-align: center;
+            font-size: 13px;
+            padding: 8px 12px;
+            letter-spacing: .04em
+        }
+
+        .hero {
+            text-align: center;
+            padding: 72px 20px 56px;
+            background: radial-gradient(ellipse at top, #fff 0%, var(--cream) 70%)
+        }
+
+        .hero .pre {
+            letter-spacing: .35em;
+            text-transform: uppercase;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 12vw, 104px);
+            line-height: 1;
+            margin: 18px 0 6px;
+            color: var(--rose-d)
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--gold);
+            font-size: .6em;
+            padding: 0 .15em
+        }
+
+        .hero .date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-style: italic
+        }
+
+        .hero .place {
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 4px
+        }
+
+        .orn {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 28px auto
+        }
+
+        .count {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 8px
+        }
+
+        .count div {
+            min-width: 58px
+        }
+
+        .count b {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--rose-d)
+        }
+
+        .count small {
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        main {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 18px 70px
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 10px 0 40px
+        }
+
+        .info div {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center
+        }
+
+        .info h3 {
+            font-size: 22px;
+            color: var(--rose-d)
+        }
+
+        .info p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 30px rgba(120, 80, 60, .06)
+        }
+
+        .card>h2 {
+            font-size: 32px;
+            color: var(--rose-d);
+            margin-bottom: 4px
+        }
+
+        .card>p.sub {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 15px
+        }
+
+        .step {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--rose);
+            color: #fff;
+            font-size: 14px;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 8px;
+            font-family: 'Jost'
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        @media(max-width:620px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .card {
+                padding: 22px 18px
+            }
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            letter-spacing: .04em;
+            color: var(--muted);
+            margin-bottom: 5px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            font: inherit;
+            padding: 11px 13px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink)
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid var(--rose);
+            outline-offset: 1px;
+            border-color: transparent
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        .err {
+            color: #b3261e;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none
+        }
+
+        .invalid .err {
+            display: block
+        }
+
+        .invalid input,
+        .invalid select {
+            border-color: #b3261e
+        }
+
+        .counter {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .counter button {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--rose-d)
+        }
+
+        .counter button:hover {
+            background: var(--cream)
+        }
+
+        .counter span {
+            min-width: 26px;
+            text-align: center;
+            font-size: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600
+        }
+
+        .summary table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px
+        }
+
+        .summary td {
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--line)
+        }
+
+        .summary td:last-child {
+            text-align: right
+        }
+
+        .summary tr.total td {
+            border: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--rose-d);
+            padding-top: 14px
+        }
+
+        .pay {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        @media(max-width:620px) {
+            .pay {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .opt {
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            background: #fff;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            transition: .15s
+        }
+
+        .opt input {
+            display: none
+        }
+
+        .opt .ic {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--cream);
+            display: grid;
+            place-items: center;
+            font-size: 20px
+        }
+
+        .opt b {
+            display: block;
+            font-weight: 500
+        }
+
+        .opt small {
+            color: var(--muted)
+        }
+
+        .opt.on {
+            border-color: var(--rose);
+            background: #fdf3f3;
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, .15)
+        }
+
+        .panel {
+            display: none;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px
+        }
+
+        .panel.on {
+            display: block
+        }
+
+        .bank {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 8px 14px;
+            align-items: center;
+            font-size: 15px;
+            margin-bottom: 14px
+        }
+
+        .bank span {
+            color: var(--muted)
+        }
+
+        .copy {
+            font: inherit;
+            font-size: 12px;
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 8px;
+            padding: 4px 10px;
+            cursor: pointer;
+            color: var(--rose-d)
+        }
+
+        .note {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 12px
+        }
+
+        .secure {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+            padding: 16px;
+            border: none;
+            border-radius: 999px;
+            background: var(--rose);
+            color: #fff;
+            font: 500 16px 'Jost', sans-serif;
+            letter-spacing: .06em;
+            cursor: pointer;
+            transition: .15s
+        }
+
+        .btn:hover {
+            background: var(--rose-d)
+        }
+
+        .btn.alt {
+            background: var(--sage)
+        }
+
+        .btn.alt:hover {
+            background: #74846c
+        }
+
+        .chk {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 14px;
+            color: var(--muted);
+            margin: 16px 0 4px
+        }
+
+        .chk input {
+            width: auto;
+            margin-top: 4px
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(59, 47, 47, .55);
+            display: none;
+            place-items: center;
+            padding: 18px;
+            z-index: 10
+        }
+
+        .modal.on {
+            display: grid
+        }
+
+        .modal .box {
+            background: var(--paper);
+            border-radius: 20px;
+            max-width: 460px;
+            width: 100%;
+            padding: 34px 28px;
+            text-align: center
+        }
+
+        .modal h2 {
+            font-size: 36px;
+            color: var(--rose-d)
+        }
+
+        .code {
+            display: inline-block;
+            margin: 12px 0;
+            padding: 8px 18px;
+            border: 1px dashed var(--gold);
+            border-radius: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            letter-spacing: .12em
+        }
+
+        .modal p {
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        .modal .btn {
+            margin-top: 18px
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 0 20px 40px
+        }
+
+        footer .h {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 24px;
+            color: var(--rose-d)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo">Página de demostración · todos los datos (fecha, lugar, cuentas y precios) son ficticios</div>
+
+    <header class="hero">
+        <div class="pre">Nos casamos</div>
+        <h1>Soany <span>&</span> Tito</h1>
+        <div class="orn"></div>
+        <div class="date">Sábado, 19 de junio de 2027</div>
+        <div class="place">Hacienda Los Jazmines · Tegucigalpa, Honduras</div>
+        <div class="count" aria-label="Cuenta regresiva">
+            <div><b id="cd">0</b><small>Días</small></div>
+            <div><b id="ch">0</b><small>Horas</small></div>
+            <div><b id="cm">0</b><small>Min</small></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="info">
+            <div>
+                <h3>Ceremonia</h3>
+                <p>4:00 p. m.<br>Capilla de la hacienda</p>
+            </div>
+            <div>
+                <h3>Recepción</h3>
+                <p>6:00 p. m.<br>Cena, baile y brindis</p>
+            </div>
+            <div>
+                <h3>Vestimenta</h3>
+                <p>Formal<br>Tonos tierra y verde salvia</p>
+            </div>
+        </section>
+
+        <form id="f" novalidate>
+            <section class="card">
+                <h2><span class="step">1</span>Tus datos</h2>
+                <p class="sub">Quien reserva a nombre del grupo o la familia.</p>
+                <div class="grid">
+                    <div class="full" data-f><label for="nombre">Nombre completo</label><input id="nombre"
+                            autocomplete="name" placeholder="Ej. María Pérez">
+                        <div class="err">Escribe tu nombre.</div>
+                    </div>
+                    <div data-f><label for="email">Correo electrónico</label><input id="email" type="email"
+                            autocomplete="email" placeholder="tucorreo@ejemplo.com">
+                        <div class="err">Escribe un correo válido.</div>
+                    </div>
+                    <div data-f><label for="tel">Teléfono / WhatsApp</label><input id="tel" type="tel"
+                            autocomplete="tel" placeholder="+504 0000-0000">
+                        <div class="err">Escribe tu teléfono.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2><span class="step">2</span>Tu reservación</h2>
+                <p class="sub">Cada lugar incluye cena de tres tiempos, barra libre y recuerdo de la boda.</p>
+                <div class="grid">
+                    <div><label>Adultos <span style="opacity:.7">(L 1,500 c/u)</span></label>
+                        <div class="counter"><button type="button" data-k="a" data-d="-1"
+                                aria-label="Menos adultos">−</button><span id="va">1</span><button type="button"
+                                data-k="a" data-d="1" aria-label="Más adultos">+</button></div>
+                    </div>
+                    <div><label>Niños de 4 a 12 años <span style="opacity:.7">(L 750 c/u)</span></label>
+                        <div class="counter"><button type="button" data-k="n" data-d="-1"
+                                aria-label="Menos niños">−</button><span id="vn">0</span><button type="button"
+                                data-k="n" data-d="1" aria-label="Más niños">+</button></div>
+                    </div>
+                    <div class="full"><label for="menu">Menú principal</label>
+                        <select id="menu">
+                            <option>Res en salsa de vino tinto</option>
+                            <option>Pollo relleno con hierbas</option>
+                            <option>Salmón a la mantequilla de limón</option>
+                            <option>Vegetariano (risotto de hongos)</option>
+                        </select>
+                    </div>
+                    <div class="full"><label for="msg">Alergias o mensaje para los novios (opcional)</label><textarea
+                            id="msg" rows="3" placeholder="Cuéntanos si hay alguna restricción alimentaria…"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card summary">
+                <h2>Resumen</h2>
+                <table>
+                    <tbody id="rows"></tbody>
+                </table>
+            </section>
+
+            <section class="card">
+                <h2><span class="step">3</span>Pago para confirmar</h2>
+                <p class="sub">Tu lugar queda reservado solo cuando el pago está hecho.</p>
+                <div class="pay" role="radiogroup" aria-label="Método de pago">
+                    <label class="opt on" id="oc"><input type="radio" name="m" value="card" checked><span
+                            class="ic">💳</span><span><b>Tarjeta</b><small>Débito o crédito</small></span></label>
+                    <label class="opt" id="ot"><input type="radio" name="m" value="bank"><span
+                            class="ic">🏦</span><span><b>Transferencia bancaria</b><small>Sube tu
+                                comprobante</small></span></label>
+                </div>
+
+                <div class="panel on" id="pc">
+                    <div class="secure"><span>🔒</span><span>Serás dirigido a una pasarela de pago segura para ingresar
+                            los datos de tu tarjeta. Esta página nunca los recibe ni los guarda.</span></div>
+                    <p class="note">Demostración: el botón simula un pago aprobado. En la versión real se conecta a un
+                        proveedor como Stripe, PayPal o la pasarela de tu banco.</p>
+                </div>
+
+                <div class="panel" id="pt">
+                    <div class="bank">
+                        <span>Banco</span><b>Banco Ficticio de Honduras</b><i></i>
+                        <span>Titular</span><b>Soany & Tito (cuenta ficticia)</b><i></i>
+                        <span>Cuenta</span><b id="acc">0000-0000-0000</b><button type="button" class="copy"
+                            data-c="acc">Copiar</button>
+                        <span>Tipo</span><b>Ahorros · Lempiras</b><i></i>
+                        <span>Monto</span><b id="amt">L 1,500</b><button type="button" class="copy"
+                            data-c="amt">Copiar</button>
+                    </div>
+                    <div class="grid">
+                        <div data-f id="gref"><label for="ref">Número de referencia de la transferencia</label><input
+                                id="ref" placeholder="Ej. 8745123">
+                            <div class="err">Escribe la referencia de tu transferencia.</div>
+                        </div>
+                        <div><label for="file">Comprobante (foto o PDF)</label><input id="file" type="file"
+                                accept="image/*,.pdf"></div>
+                    </div>
+                    <p class="note">Verificaremos tu transferencia en 24–48 horas y te confirmaremos por correo.</p>
+                </div>
+
+                <label class="chk"><input type="checkbox" id="ok"><span>Entiendo que la reservación es por el monto
+                        total y que no es reembolsable después del 19 de mayo de 2027.</span></label>
+                <div class="err" id="eok" style="margin-bottom:8px">Debes aceptar para continuar.</div>
+                <button class="btn" id="go" type="submit">Pagar y reservar</button>
+            </section>
+        </form>
+    </main>
+
+    <footer>
+        <div class="h">Soany & Tito</div>Con cariño, esperamos celebrar contigo.
+    </footer>
+
+    <div class="modal" id="md" role="dialog" aria-modal="true" aria-labelledby="mt">
+        <div class="box">
+            <div style="font-size:42px">💍</div>
+            <h2 id="mt">¡Gracias!</h2>
+            <p id="mp"></p>
+            <div class="code" id="mc"></div>
+            <p id="mx"></p>
+            <button class="btn" id="mclose" type="button">Listo</button>
+        </div>
+    </div>
+
+    <script>
+        var A = 1500, N = 750, st = { a: 1, n: 0 }, method = 'card';
+        var $ = function (i) { return document.getElementById(i) };
+        var fmt = function (n) { return 'L ' + n.toLocaleString('es-HN') };
+        function total() { return st.a * A + st.n * N }
+        function render() {
+            $('va').textContent = st.a; $('vn').textContent = st.n;
+            var h = '<tr><td>' + st.a + ' adulto' + (st.a > 1 ? 's' : '') + ' × ' + fmt(A) + '</td><td>' + fmt(st.a * A) + '</td></tr>';
+            if (st.n) h += '<tr><td>' + st.n + ' niño' + (st.n > 1 ? 's' : '') + ' × ' + fmt(N) + '</td><td>' + fmt(st.n * N) + '</td></tr>';
+            h += '<tr class="total"><td>Total a pagar</td><td>' + fmt(total()) + '</td></tr>';
+            $('rows').innerHTML = h; $('amt').textContent = fmt(total());
+            $('go').textContent = method === 'card' ? 'Pagar ' + fmt(total()) + ' con tarjeta' : 'Enviar comprobante y reservar';
+        }
+        document.querySelectorAll('.counter button').forEach(function (b) {
+            b.onclick = function () {
+                var k = b.dataset.k, v = st[k] + Number(b.dataset.d);
+                if (k === 'a' && (v < 1 || v > 10)) return; if (k === 'n' && (v < 0 || v > 10)) return; st[k] = v; render();
+            }
+        });
+        document.querySelectorAll('input[name=m]').forEach(function (r) {
+            r.onchange = function () {
+                method = r.value;
+                $('oc').classList.toggle('on', method === 'card'); $('ot').classList.toggle('on', method === 'bank');
+                $('pc').classList.toggle('on', method === 'card'); $('pt').classList.toggle('on', method === 'bank');
+                $('go').classList.toggle('alt', method === 'bank'); render();
+            }
+        });
+        document.querySelectorAll('.copy').forEach(function (b) {
+            b.onclick = function () {
+                var t = $(b.dataset.c).textContent;
+                try { navigator.clipboard.writeText(t).then(function () { b.textContent = '¡Copiado!'; setTimeout(function () { b.textContent = 'Copiar' }, 1500) }, function () { }) } catch (e) { }
+            }
+        });
+        function bad(id, cond) { var el = $(id).closest('[data-f]'); el.classList.toggle('invalid', cond); return cond }
+        $('f').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var x = [bad('nombre', !$('nombre').value.trim()),
+            bad('email', !/^\S+@\S+\.\S+$/.test($('email').value)),
+            bad('tel', $('tel').value.replace(/\D/g, '').length < 7)];
+            if (method === 'bank') x.push(bad('ref', !$('ref').value.trim()));
+            var okBad = !$('ok').checked; $('eok').style.display = okBad ? 'block' : 'none'; x.push(okBad);
+            if (x.some(Boolean)) { var first = document.querySelector('.invalid') || $('eok'); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return }
+            var code = 'ST-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+            var first = $('nombre').value.trim().split(' ')[0];
+            $('mc').textContent = code;
+            if (method === 'card') {
+                $('mt').textContent = '¡Reservación confirmada!';
+                $('mp').textContent = 'Gracias, ' + first + '. Tu pago de ' + fmt(total()) + ' fue aprobado (simulación) para ' + st.a + ' adulto(s)' + (st.n ? ' y ' + st.n + ' niño(s)' : '') + '.';
+                $('mx').textContent = 'Guarda tu código de reservación. Te enviaremos el recibo a ' + $('email').value + '.';
+            } else {
+                $('mt').textContent = '¡Comprobante recibido!';
+                $('mp').textContent = 'Gracias, ' + first + '. Estamos por verificar tu transferencia de ' + fmt(total()) + ' (ref. ' + $('ref').value.trim() + ').';
+                $('mx').textContent = 'Tu lugar quedará confirmado en 24–48 horas. Código de seguimiento arriba.';
+            }
+            $('md').classList.add('on');
+        });
+        $('mclose').onclick = function () { $('md').classList.remove('on') };
+        function tick() {
+            var d = new Date('2027-06-19T16:00:00-06:00') - new Date(); if (d < 0) d = 0;
+            $('cd').textContent = Math.floor(d / 864e5); $('ch').textContent = Math.floor(d % 864e5 / 36e5); $('cm').textContent = Math.floor(d % 36e5 / 6e4)
+        }
+        tick(); setInterval(tick, 30000); render();
+    </script>
+</body>
+
+</html>

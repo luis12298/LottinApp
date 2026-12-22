@@ -1,0 +1,7 @@
+/* Border izquierdo en item activo */
+.main-sidebar .nav-sidebar .nav-item .nav-link.active {
+    background-color: #181515 !important;
+    border-left: 4px solid #5c00f0 !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+}

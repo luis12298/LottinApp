@@ -1,0 +1,91 @@
+/* Font Awesome ya debe estar cargado en tu proyecto */
+
+.floating-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.floating-control .fc-icon {
+    position: absolute;
+    left: 14px;
+    color: #555;
+    font-size: 15px;
+    pointer-events: none;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.floating-control label {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #888;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    background: transparent;
+    padding: 0 4px;
+    z-index: 1;
+}
+
+.floating-input {
+    width: 100%;
+    padding: 14px 42px 14px 40px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+    color: #222;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.floating-input:focus {
+    border-color: #1565c0;
+}
+
+/* Label flota al escribir o enfocar */
+.floating-control.has-value label,
+.floating-control.focused label {
+    top: 0;
+    font-size: 12px;
+    color: #1565c0;
+    background: #fff;
+    border-radius: 3px;
+}
+
+/* Botón toggle de password */
+.floating-control .toggle-pw {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    font-size: 15px;
+    padding: 0;
+    display: none;
+}
+
+.floating-control.is-password .toggle-pw {
+    display: flex;
+}
+
+.floating-input.has-toggle {
+    padding-right: 40px;
+}
+
+select.floating-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    cursor: pointer;
+    background-image: none;
+    /* quita flecha nativa */
+}
