@@ -66,8 +66,9 @@ $menuFiltrado = array_filter($menu, fn($item) => in_array($item['route'], $rolAc
 $secciones = [
     'Operaciones'      => ['dashboard', 'cobros_mes', 'morosos', 'recordatorio', 'reporte_general'],
     'Comercial' => ['proyectos', 'inmuebles', 'apartados', 'clientes', 'contratos'],
-    'Finanzas' => ['plan_cuentas', 'caja_banco', 'ingresos_gastos', 'cuenta_pagar', 'acreedores', 'comision', 'cierre', 'conciliacion', 'estados_financieros', 'reporte_pagos'],
     'Facturación' => ['cobros', 'cobrar_varios', 'estado_cuenta', 'historial_pagos'],
+
+    'Finanzas' => ['plan_cuentas', 'caja_banco', 'ingresos_gastos', 'cuenta_pagar', 'acreedores', 'comision', 'cierre', 'conciliacion', 'estados_financieros', 'reporte_pagos'],
     'Herramientas' => ['calculadora', 'numero_texto'],
     'Administración' => ['usuario', 'configuracion', 'cai'],
 ];
