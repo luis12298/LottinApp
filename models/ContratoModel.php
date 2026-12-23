@@ -427,15 +427,27 @@ class ContratoModel
             $p[':p'] = $idProyecto;
         }
         if ($q !== '') {
-            $w .= ' AND (i.Codigo LIKE :q OR i.Bloque LIKE :q OR et.Nombre LIKE :q)';
-            $p[':q'] = '%' . addcslashes($q, '%_\\') . '%';
+            $n = preg_replace('/[\s#\-_.\/]+/u', '', $q);
+            $esc = addcslashes($n, '%_\\');
+            $w .= " AND (i.Codigo = :qe OR i.Codigo LIKE :qs OR i.Bloque LIKE :qs
+                    OR REPLACE(REPLACE(CONCAT(i.Bloque, i.Codigo), '-', ''), ' ', '') LIKE :qs
+                    OR REPLACE(REPLACE(CONCAT(i.Codigo, i.Bloque), '-', ''), ' ', '') LIKE :qs
+                    OR (:qlen >= 3 AND et.Nombre LIKE :qc))";
+            $p[':qlen'] = (int) preg_match('/^.{3,}/us', $n) * (preg_match('/[^\d]/u', $n) ? 3 : 0);
+            $p[':qe'] = $n;
+            $p[':qs'] = $esc . '%';
+            $p[':qc'] = '%' . addcslashes(trim(ltrim($q, '#')), '%_\\') . '%';
+            $orden = 'CASE WHEN i.Codigo = :qo THEN 0 WHEN i.Codigo LIKE :qos THEN 1 ELSE 2 END, ';
+            $p[':qo'] = $n;
+            $p[':qos'] = $esc . '%';
         }
+        $orden = isset($orden) ? $orden : '';
         $st = self::pdo()->prepare(
             "SELECT i.IdInmueble, i.Codigo, i.Bloque, i.TipoInmueble, i.PrecioVenta, i.AreaV2, i.AreaM2, pr.IdProyecto, pr.Nombre AS Proyecto, et.Nombre AS Etapa
                FROM Inmueble i
                JOIN Etapa et ON et.IdEmpresa = i.IdEmpresa AND et.IdEtapa = i.IdEtapa
                JOIN Proyecto pr ON pr.IdEmpresa = et.IdEmpresa AND pr.IdProyecto = et.IdProyecto
-              WHERE $w ORDER BY pr.Nombre, et.Nombre, i.Bloque, i.Codigo LIMIT 30"
+              WHERE $w ORDER BY {$orden}pr.Nombre, et.Nombre, i.Bloque, CAST(i.Codigo AS UNSIGNED), i.Codigo LIMIT 30"
         );
         $st->execute($p);
         return array_map(function ($r) {

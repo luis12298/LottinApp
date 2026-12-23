@@ -174,7 +174,7 @@
                         <div id="buscaInm">
                             <div class="row mb-0">
                                 <div class="input-field col s12 m4"><select id="nProyecto"></select><label>Proyecto</label></div>
-                                <div class="input-field col s12 m8"><input type="text" id="nBuscaInm" autocomplete="off" maxlength="40"><label for="nBuscaInm">Buscar lote o vivienda disponible (código, bloque, etapa)</label></div>
+                                <div class="input-field col s12 m8"><input type="text" id="nBuscaInm" autocomplete="off" maxlength="40"><label for="nBuscaInm">Buscar lote o vivienda (ej: 12, #12, B12, B-12, bloque B)</label></div>
                             </div>
                             <div class="ct-lista" id="listaInm"></div>
                         </div>
@@ -612,7 +612,7 @@
                 proyecto: $('#nProyecto').val() || 0
             }, function(r) {
                 const l = r.data || [];
-                $('#listaInm').html(l.length ? l.map(i => `<div data-id="${i.IdInmueble}"><b>${i.TipoInmueble === 'LOTE' ? 'N° ' + esc(i.Codigo) : esc(i.Codigo)}</b>${i.Bloque ? ' · ' + esc(i.Bloque) : ''} <span class="ct-sub">${esc(i.Proyecto)} / ${esc(i.Etapa)} · ${i.TipoInmueble === 'LOTE' ? 'Lote' : 'Vivienda'} · ${dinero(i.PrecioVenta)}</span></div>`).join('') : '<div class="ct-sub" style="cursor:default;">Sin inmuebles disponibles con ese criterio.</div>');
+                $('#listaInm').html(l.length ? l.map(i => `<div data-id="${i.IdInmueble}"><b>${esc(i.Codigo)}</b>${i.Bloque ? ' · ' + esc(i.Bloque) : ''} <span class="ct-sub">${esc(i.Proyecto)} / ${esc(i.Etapa)} · ${i.TipoInmueble === 'LOTE' ? 'Lote' : 'Vivienda'} · ${dinero(i.PrecioVenta)}</span></div>`).join('') : '<div class="ct-sub" style="cursor:default;">Sin inmuebles disponibles con ese criterio.</div>');
                 $('#listaInm').data('items', l);
             }).fail(xhr => toast(errorDe(xhr, 'Error al buscar inmuebles')));
         }

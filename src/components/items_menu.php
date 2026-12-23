@@ -18,6 +18,9 @@ $menu = [
     ['route' => 'ingresos_gastos', 'icon' => 'fa-solid fa-money-bill-wave', 'label' => 'Ingresos y Gastos'],
     ['route' => 'cuenta_pagar', 'icon' => 'fa-solid fa-file-invoice-dollar', 'label' => 'Cuenta por Pagar'],
     ['route' => 'acreedores', 'icon' => 'fa-solid fa-file-invoice-dollar', 'label' => 'Acreedores'],
+    ['route' => 'cierre', 'icon' => 'fa-solid fa-scissors', 'label' => 'Cierre caja'],
+    ['route' => 'conciliacion', 'icon' => 'fa-solid fa-file-invoice-dollar', 'label' => 'Conciliacion bancaria'],
+    ['route' => 'estados_financieros', 'icon' => 'fa-solid fa-file-lines', 'label' => 'Estados financieros'],
 
     ['route' => 'contratos', 'icon' => 'fa-solid fa-file-contract', 'label' => 'Contratos'],
     ['route' => 'cobros', 'icon' => 'fa-solid fa-coins', 'label' => 'Cobros'],
@@ -50,7 +53,7 @@ $menu = [
 
 // ─── Accesos por rol ────────────────────────────────────────────────────────
 $accesos = [
-    'ADMIN'  => ['inicio', 'dashboard', 'cobros_mes', 'morosos', 'recordatorio', 'reporte_general', 'proyectos', 'inmuebles', 'apartados', 'clientes', 'plan_cuentas', 'comision', 'caja_banco', 'ingresos_gastos', 'cuenta_pagar', 'acreedores', 'contratos', 'cobros', 'cobrar_varios', 'cobrar', 'estado_cuenta', 'historial_pagos', 'reporte_pagos', 'calculadora', 'numero_texto', 'usuario', 'configuracion', 'cai'],
+    'ADMIN'  => ['inicio', 'dashboard', 'cobros_mes', 'morosos', 'recordatorio', 'reporte_general', 'proyectos', 'inmuebles', 'apartados', 'clientes', 'plan_cuentas', 'comision', 'caja_banco', 'ingresos_gastos', 'cuenta_pagar', 'acreedores', 'cierre', 'conciliacion', 'estados_financieros', 'contratos', 'cobros', 'cobrar_varios', 'cobrar', 'estado_cuenta', 'historial_pagos', 'reporte_pagos', 'calculadora', 'numero_texto', 'usuario', 'configuracion', 'cai'],
 
 ];
 
@@ -63,7 +66,7 @@ $menuFiltrado = array_filter($menu, fn($item) => in_array($item['route'], $rolAc
 $secciones = [
     'Operaciones'      => ['dashboard', 'cobros_mes', 'morosos', 'recordatorio', 'reporte_general'],
     'Comercial' => ['proyectos', 'inmuebles', 'apartados', 'clientes', 'contratos'],
-    'Finanzas' => ['plan_cuentas', 'caja_banco', 'ingresos_gastos', 'cuenta_pagar', 'acreedores', 'comision', 'reporte_pagos'],
+    'Finanzas' => ['plan_cuentas', 'caja_banco', 'ingresos_gastos', 'cuenta_pagar', 'acreedores', 'comision', 'cierre', 'conciliacion', 'estados_financieros', 'reporte_pagos'],
     'Facturación' => ['cobros', 'cobrar_varios', 'estado_cuenta', 'historial_pagos'],
     'Herramientas' => ['calculadora', 'numero_texto'],
     'Administración' => ['usuario', 'configuracion', 'cai'],

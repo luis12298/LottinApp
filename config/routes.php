@@ -26,6 +26,7 @@ function resolveRoute(string $uri, array &$params): string
         'plan_cuentas' => $base . '/plan_cuentas/plan_cuentas.php',
         'caja_banco' => $base . '/caja_banco/caja_banco.php',
         'ingresos_gastos' => $base . '/ingresos_gastos/ingresos_gastos.php',
+        'estados_financieros' => $base . '/estados_financieros/estados_financieros.php',
         'cuenta_pagar' => $base . '/cuenta_pagar/cuenta_pagar.php',
         'contratos' => $base . '/contratos/contratos.php',
         'cobros' => $base . '/cobros/cobros.php',
@@ -45,6 +46,8 @@ function resolveRoute(string $uri, array &$params): string
         'cai' => $base . '/cai/cai.php',
         'reclamos' => $base . '/reclamos/reclamos.php',
         'acreedores' => $base . '/acreedores/acreedores.php',
+        'cierre' => $base . '/cierre/cierre.php',
+        'conciliacion' => $base . '/conciliacion/conciliacion.php',
     ];
 
     if (isset($static[$uri])) {

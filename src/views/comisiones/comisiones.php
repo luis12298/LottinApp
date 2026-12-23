@@ -220,6 +220,19 @@
             </div>
         </div>
 
+        <div id="adjModal" class="modal modal-md">
+            <div class="modal-content">
+                <h5 class="modal-title">Adjuntar comprobante</h5>
+                <p class="grey-text" style="font-size:.9em;">Pegue la captura con <b>Ctrl+V</b> o elija un archivo (PDF, JPG o PNG, máx. 10 MB).</p>
+                <button type="button" class="btn-flat waves-effect" id="btnElegirAdj"><i class="bi bi-paperclip"></i> Elegir archivo</button>
+                <div id="adjVista" class="grey-text" style="margin-top:10px;min-height:24px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-flat waves-effect modal-close">Cancelar</button>
+                <button type="button" class="btn green waves-effect waves-light" id="btnArchivarAdj" disabled><i class="bi bi-check2-circle"></i> Archivar</button>
+            </div>
+        </div>
+
         <div id="motModal" class="modal modal-md">
             <div class="modal-content">
                 <h5 class="modal-title" id="motTitulo">Anular</h5>
@@ -456,7 +469,7 @@
         function ajustarMetodo() {
             const m = $('#pMetodo').val();
             $('#rowVoucher').toggle(m !== 'EFECTIVO');
-            $('#notaVoucher').text(REQ_VOUCHER.indexOf(m) >= 0 ? 'Obligatorio para transferencias y depósitos.' : 'Opcional: puede archivar el comprobante.');
+            $('#notaVoucher').text((REQ_VOUCHER.indexOf(m) >= 0 ? 'Obligatorio para transferencias y depósitos.' : 'Opcional: puede archivar el comprobante.') + ' También puede pegar una captura con Ctrl+V.');
             if (m === 'EFECTIVO') {
                 $('#pVoucher').val('');
                 $('#lblVoucher').val('');
@@ -561,18 +574,48 @@
             }, 'json').fail(xhr => toast(errorDe(xhr, 'Error al anular'))).always(() => btn.prop('disabled', false));
         });
 
+        const TIPOS_OK = ['image/png', 'image/jpeg', 'application/pdf'];
+        const MAX_VOUCHER = 10485760;
+        let archAdj = null;
+        const mAdj = M.Modal.init(document.getElementById('adjModal'), {
+            onCloseEnd: () => {
+                archAdj = null;
+            }
+        });
+
+        function nombrePegado(f) {
+            const d = new Date();
+            const p = n => String(n).padStart(2, '0');
+            const ext = f.type === 'image/jpeg' ? 'jpg' : 'png';
+            return `comprobante_pegado_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${ext}`;
+        }
+
+        function elegirAdj(f) {
+            if (f.size > MAX_VOUCHER) return toast('El voucher debe pesar como máximo 10 MB.');
+            archAdj = f;
+            $('#adjVista').html(`<i class="bi bi-file-earmark-check"></i> ${esc(f.name)} · ${Math.max(1, Math.round(f.size / 1024))} KB`);
+            $('#btnArchivarAdj').prop('disabled', false);
+        }
+
         $('#tblPag').on('click', '.btn-adjuntar', function() {
             idPagoVoucher = $(this).data('id');
-            $('#fileVoucherTabla').val('').trigger('click');
+            archAdj = null;
+            $('#adjVista').text('');
+            $('#btnArchivarAdj').prop('disabled', true);
+            mAdj.open();
         });
+        $('#btnElegirAdj').on('click', () => $('#fileVoucherTabla').val('').trigger('click'));
         $('#fileVoucherTabla').on('change', function() {
             const f = this.files[0];
-            if (!f || !idPagoVoucher) return;
-            if (f.size > 10485760) return toast('El voucher debe pesar como máximo 10 MB.');
+            if (f) elegirAdj(f);
+        });
+        $('#btnArchivarAdj').on('click', function() {
+            if (!archAdj || !idPagoVoucher) return;
+            const btn = $(this).prop('disabled', true);
             const fd = new FormData();
             fd.append('action', 'subirVoucher');
             fd.append('id', idPagoVoucher);
-            fd.append('voucher', f);
+            fd.append('voucher', archAdj);
             $.ajax({
                 url: API,
                 method: 'POST',
@@ -582,9 +625,51 @@
                 dataType: 'json'
             }).done(r => {
                 toast(r.success ? r.msg : (r.error || 'No se pudo subir'));
-                if (r.success) abrirFicha(idVend, false);
-            }).fail(xhr => toast(errorDe(xhr, 'Error al subir el voucher')));
+                if (r.success) {
+                    mAdj.close();
+                    abrirFicha(idVend, false);
+                } else btn.prop('disabled', false);
+            }).fail(xhr => {
+                toast(errorDe(xhr, 'Error al subir el voucher'));
+                btn.prop('disabled', false);
+            });
         });
+
+        if (window.__comisionPegar) document.removeEventListener('paste', window.__comisionPegar);
+        window.__comisionPegar = function(e) {
+            if (!document.getElementById('pagModal')) {
+                document.removeEventListener('paste', window.__comisionPegar);
+                return;
+            }
+            const items = (e.clipboardData && e.clipboardData.items) || [];
+            let archivo = null;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].kind === 'file' && TIPOS_OK.indexOf(items[i].type) >= 0) {
+                    archivo = items[i].getAsFile();
+                    break;
+                }
+            }
+            if (!archivo) return;
+            const enAdj = M.Modal.getInstance(document.getElementById('adjModal')).isOpen;
+            const enPago = M.Modal.getInstance(document.getElementById('pagModal')).isOpen;
+            if (!enAdj && !enPago) return;
+            if (enPago && !enAdj && !$('#rowVoucher').is(':visible')) return toast('Para adjuntar el comprobante cambie el método a transferencia, depósito, cheque o tarjeta.');
+            e.preventDefault();
+            if (archivo.size > MAX_VOUCHER) return toast('El voucher debe pesar como máximo 10 MB.');
+            const f = new File([archivo], archivo.name && archivo.name !== 'image.png' ? archivo.name : nombrePegado(archivo), {
+                type: archivo.type
+            });
+            if (enAdj) {
+                elegirAdj(f);
+                return toast('Captura pegada. Pulse Archivar.');
+            }
+            const dt = new DataTransfer();
+            dt.items.add(f);
+            document.getElementById('pVoucher').files = dt.files;
+            $('#lblVoucher').val(f.name);
+            toast('Captura pegada como comprobante.');
+        };
+        document.addEventListener('paste', window.__comisionPegar);
 
         $.getJSON(API, {
             action: 'inicio'
